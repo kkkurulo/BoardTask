@@ -1,0 +1,52 @@
+﻿@page "{id:int}"
+@model Board.Web.Pages.EditPageModel
+@{
+    ViewData["Title"] = "Редагування оголошення";
+}
+
+<div class="container mt-4">
+    <h2 style="color: white">Редагувати оголошення</h2>
+
+    <div class="card shadow-sm mt-4" style="max-width: 600px;">
+        <div class="card-body">
+            <form method="post">
+                <input type="hidden" asp-for="Announcement.Id" />
+                <input type="hidden" asp-for="Announcement.CreatedDate" />
+
+                <div class="mb-3">
+                    <label asp-for="Announcement.Title" class="form-label">Заголовок</label>
+                    <input asp-for="Announcement.Title" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Announcement.Description" class="form-label">Опис</label>
+                    <textarea asp-for="Announcement.Description" class="form-control" rows="4" required></textarea>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Announcement.Category" class="form-label">Категорія</label>
+                        <select asp-for="Announcement.Category" class="form-select" required>
+                            <option value="Побутова техніка">Побутова техніка</option>
+                            <option value="Комп'ютерна техніка">Комп'ютерна техніка</option>
+                            <option value="Смартфони">Смартфони</option>
+                            <option value="Інше">Інше</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Announcement.SubCategory" class="form-label">Підкатегорія</label>
+                        <input asp-for="Announcement.SubCategory" class="form-control" required placeholder="Точна назва (напр. Ноутбуки)" />
+                    </div>
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input asp-for="Announcement.Status" class="form-check-input" />
+                    <label asp-for="Announcement.Status" class="form-check-label">Активне оголошення</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Зберегти зміни</button>
+                <a asp-page="/Index" class="btn btn-secondary ms-2">Скасувати</a>
+            </form>
+        </div>
+    </div>
+</div>

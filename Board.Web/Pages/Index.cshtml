@@ -1,0 +1,87 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Дошка оголошень";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 style="color: white">Всі оголошення</h2>
+        <a asp-page="/Create" class="btn btn-success">Створити нове</a>
+    </div>
+
+    <form method="get" class="row g-3 mb-4 p-3 bg-light border rounded">
+        <div class="col-md-4">
+            <label class="form-label">Категорія</label>
+            <select asp-for="SelectedCategory" class="form-select">
+                <option value="">-- Всі категорії --</option>
+                <option value="Побутова техніка">Побутова техніка</option>
+                <option value="Комп'ютерна техніка">Комп'ютерна техніка</option>
+                <option value="Смартфони">Смартфони</option>
+                <option value="Інше">Інше</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Підкатегорія</label>
+            <input type="text" asp-for="SelectedSubCategory" class="form-control" placeholder="Наприклад: Ноутбуки">
+        </div>
+        <div class="col-md-4 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary me-2">Фільтрувати</button>
+            <a asp-page="/Index" class="btn btn-outline-secondary">Скинути</a>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover border">
+            <thead class="table-dark">
+                <tr>
+                    <th>Назва</th>
+                    <th>Категорія</th>
+                    <th>Підкатегорія</th>
+                    <th>Дата створення</th>
+                    <th>Статус</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Announcements != null && Model.Announcements.Any())
+                {
+                    foreach (var item in Model.Announcements)
+                    {
+                        <tr>
+                            <td><strong>@item.Title</strong></td>
+                            <td>@item.Category</td>
+                            <td>@item.SubCategory</td>
+                            <td>@item.CreatedDate.AddHours(2).ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>
+                                @if (item.Status)
+                                {
+                                    <span class="badge bg-success">Активне</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Неактивне</span>
+                                }
+                            </td>
+                            <td>
+                                <a asp-page="/EditPage" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Ред.</a>
+
+                                <form method="post" asp-page-handler="Delete" asp-route-id="@item.Id" class="d-inline" onsubmit="return confirm('Ви впевнені, що хочете видалити це оголошення?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Вид.</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center py-4 text-muted">
+                            Оголошень поки немає або вони не знайдені за цим фільтром.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

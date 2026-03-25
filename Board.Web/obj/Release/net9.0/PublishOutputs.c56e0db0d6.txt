@@ -1,0 +1,7 @@
+C:\Users\kyryl\source\repos\Board.Web\obj\Release\net9.0\PubTmp\Out\Board.Web.exe
+C:\Users\kyryl\source\repos\Board.Web\obj\Release\net9.0\PubTmp\Out\appsettings.Development.json
+C:\Users\kyryl\source\repos\Board.Web\obj\Release\net9.0\PubTmp\Out\appsettings.json
+C:\Users\kyryl\source\repos\Board.Web\obj\Release\net9.0\PubTmp\Out\Board.Web.dll
+C:\Users\kyryl\source\repos\Board.Web\obj\Release\net9.0\PubTmp\Out\Board.Web.deps.json
+C:\Users\kyryl\source\repos\Board.Web\obj\Release\net9.0\PubTmp\Out\Board.Web.runtimeconfig.json
+C:\Users\kyryl\source\repos\Board.Web\obj\Release\net9.0\PubTmp\Out\Board.Web.pdb
